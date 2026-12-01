@@ -32,9 +32,10 @@ export default function CheckIn() {
   const qrCanvasRef = useRef<HTMLCanvasElement>(null)
 
   function getTabletUrl(token: string, hid: string) {
-    return import.meta.env.DEV
-      ? `http://${window.location.hostname}:5173?token=${token}&hid=${hid}`
-      : `http://${window.location.hostname}?token=${token}&hid=${hid}`
+    const origin = import.meta.env.DEV
+      ? `http://${window.location.hostname}:5173`
+      : window.location.origin
+    return `${origin}?token=${token}&hid=${hid}`
   }
 
   useEffect(() => {
@@ -79,9 +80,7 @@ export default function CheckIn() {
 
   function copyToken() {
     if (!tokenModal) return
-    const host = window.location.hostname
-    const guestUrl = import.meta.env.DEV ? `http://${host}:5173` : `http://${host}`
-    const url = `${guestUrl}?token=${tokenModal.token}&hid=${tokenModal.hid}`
+    const url = getTabletUrl(tokenModal.token, tokenModal.hid)
 
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(url).then(() => {

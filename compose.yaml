@@ -1,0 +1,64 @@
+name: glamping-example
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: glamping
+      POSTGRES_USER: glamping
+      POSTGRES_PASSWORD: glamping_secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U glamping -d glamping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: glamping-backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://glamping:glamping_secret@db:5432/glamping?schema=public
+      JWT_SECRET: ${JWT_SECRET:-demo-secret-not-for-production}
+      JWT_EXPIRES_IN: 15m
+      REFRESH_EXPIRES_IN: 7d
+      COOKIE_SECURE: "false"
+      MAX_SESSIONS_PER_USER: 5
+      PORT: 3000
+      # В демо Origin отражается бэкендом — работает с любым LAN-адресом.
+      FRONTEND_URL: "*"
+    volumes:
+      # Загруженные PDF-каталоги переживают пересоздание контейнера.
+      - uploads:/app/glamping-backend/uploads/catalogs
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: glamping-frontend/Dockerfile
+    ports:
+      - "${DEMO_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  uploads:

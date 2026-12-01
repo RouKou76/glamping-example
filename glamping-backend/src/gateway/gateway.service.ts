@@ -26,8 +26,9 @@ export class GatewayService
   ) {}
 
   afterInit() {
+    const frontendUrl = this.config.get<string>('FRONTEND_URL', '*');
     this.server.engine.opts.cors = {
-      origin: this.config.get('FRONTEND_URL', '*'),
+      origin: frontendUrl === '*' ? true : frontendUrl,
       credentials: true,
     };
   }

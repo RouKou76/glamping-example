@@ -27,11 +27,17 @@ async function bootstrap() {
   app.use(helmet());
   app.use(cookieParser());
   const allowedOrigins = config.get<string>('FRONTEND_URL');
+  // Демо-режим: '*' отражает Origin запроса, чтобы приложение работало
+  // с любого адреса в локальной сети. В проде задаётся явный список адресов.
+  const corsOrigin =
+    allowedOrigins === '*'
+      ? true
+      : allowedOrigins
+        ? allowedOrigins.split(',').map((s) => s.trim())
+        : false;
 
   app.enableCors({
-    origin: allowedOrigins
-      ? allowedOrigins.split(',').map((s) => s.trim())
-      : false,
+    origin: corsOrigin,
     credentials: true,
   });
 
