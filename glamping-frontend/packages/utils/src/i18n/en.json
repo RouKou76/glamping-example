@@ -1,0 +1,160 @@
+{
+  "nav": {
+    "services": "Services",
+    "chat": "Chat",
+    "info": "Info"
+  },
+  "home": {
+    "title": "Order Services",
+    "house": "Cottage",
+    "food": "Food Order",
+    "minibar": "Minibar Refill",
+    "transfer": "Transfer",
+    "cleaning": "Cleaning",
+    "towels": "Towel Replacement",
+    "kupe": "Wooden Hot Tub",
+    "andetta": "ANDETTA Products",
+    "suveniry": "Souvenirs & Treats from Ivanovo",
+    "requestSent": "Your request for {{service}} has been sent"
+  },
+  "food": {
+    "title": "Food Order",
+    "date": "Date",
+    "time": "Delivery Time",
+    "period": "Meal Period",
+    "location": "Delivery Location",
+    "menu": "Menu",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "cabin": "To cottage",
+    "gazebo": "To gazebo",
+    "next": "Next",
+    "back": "← Back",
+    "submit": "Place Order",
+    "subtotal": "Items",
+    "total": "Total",
+    "success": "Order accepted!",
+    "successMsg": "We will prepare and deliver your order.",
+    "kitchenClosed": "Kitchen is currently closed",
+    "kitchenHours": "Breakfast: 08:00–10:00 · Lunch: 13:00–15:00 · Dinner: 19:00–21:00",
+    "required": "Please select a time",
+    "selectTimeFirst": "Please select delivery time first",
+    "appetizers": "Appetizers/Salads",
+    "first": "Soups",
+    "hot": "Hot Dishes",
+    "sides": "Sides",
+    "desserts": "Desserts",
+    "drinks": "Drinks",
+    "main": "Main Dishes"
+  },
+  "minibar": {
+    "title": "Minibar Refill",
+    "description": "We will deliver drinks and snacks shortly.",
+    "confirm": "Order",
+    "success": "Order accepted!"
+  },
+  "transfer": {
+    "title": "Transfer",
+    "destination": "Destination",
+    "time": "Pickup Time",
+    "priceHint": "Up to 35 km — 500 RUB, 35–50 km — 700 RUB, over 50 km — 1000 RUB",
+    "successMsg": "Driver will arrive at the specified time.",
+    "searchCity": "Enter city name...",
+    "accuracyHint": "Information may be inaccurate. Contact the administrator to confirm the address and final price."
+  },
+  "cleaning": {
+    "title": "Cleaning",
+    "successMsg": "Cleaning will be done at the specified time."
+  },
+  "kupe": {
+    "title": "Wooden Hot Tub",
+    "successMsg": "Wooden hot tub session has been scheduled."
+  },
+  "towels": {
+    "title": "Towel Replacement",
+    "description": "We will bring fresh towels shortly.",
+    "confirm": "Request",
+    "success": "Request accepted! Towels will be delivered."
+  },
+  "gates": {
+    "title": "Open Gates",
+    "description": "Send a request to the administrator to open the gates.",
+    "confirm": "Send Request",
+    "success": "Request sent! Please wait for confirmation."
+  },
+  "chat": {
+    "admin": "Administrator",
+    "online": "Online",
+    "placeholder": "Type a message...",
+    "empty": "Start a conversation with the administrator"
+  },
+  "info": {
+    "phone": "Contact Administrator",
+    "wifi": "Wi-Fi Connection",
+    "network": "Network",
+    "password": "Password",
+    "about": "About Us",
+    "rules": "House Rules",
+    "services": "Our Services"
+  },
+  "confirm": {
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "external": {
+    "title": "External site",
+    "description": "You are leaving to an external site «{{service}}»? Return to the menu with the ← button on the tablet.",
+    "confirm": "Open"
+  },
+  "validation": {
+    "required": "This field is required",
+    "selectTime": "Please select a time",
+    "selectOption": "Please select {{field}}",
+    "selectDish": "Please select at least one item",
+    "offline": "No network connection",
+    "minAdvanceTime": "Food orders must be placed at least 1 hour in advance",
+    "invalidTime": "Please select a time from the available periods",
+    "fixErrors": "Please complete the highlighted fields below",
+    "minMinutes": "Choose a time at least {{minutes}} minutes in advance",
+    "submitError": "Failed to send",
+    "alreadyRequested": "Checkout already requested",
+    "cooldown": "Please wait · {{seconds}}s"
+  },
+  "catalog": {
+    "andettaTitle": "ANDETTA Products",
+    "suveniryTitle": "Souvenirs & Treats from Ivanovo",
+    "noCatalog": "Catalog not yet available"
+  },
+  "checkout": {
+    "title": "Check-out",
+    "confirmTitle": "Check-out from cottage",
+    "confirmMessage": "Are you ready to check out? The administrator will inspect the cottage and return the deposit.",
+    "subtitle": "Submit your request one hour before your planned check-out. The administrator will arrive within an hour of submitting.",
+    "submit": "Confirm check-out",
+    "requested": "Request sent\nPlease wait — the administrator will arrive within an hour."
+  },
+  "booking": {
+    "selectTime": "Select time",
+    "selectDateFirst": "Select a date first",
+    "noSlots": "No available slots",
+    "full": "Full",
+    "available": "Available",
+    "remaining": "{{count}} of {{limit}}"
+  },
+  "order": {
+    "comment": "Comment"
+  },
+  "layout": {
+    "noAccess": "No access",
+    "noAccessHint": "Contact the administrator to set up the tablet.",
+    "contactAdmin": "Contact the administrator:"
+  },
+  "pdf": {
+    "loading": "Loading...",
+    "pageCount": "{{count}} p.",
+    "error": "error"
+  }
+}

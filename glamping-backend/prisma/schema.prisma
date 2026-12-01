@@ -1,0 +1,238 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum HouseStatus {
+  occupied
+  vacant
+}
+
+enum TicketType {
+  food
+  transfer
+  cleaning
+  towels
+  minibar
+  gates
+  custom
+  kupe
+}
+
+enum TicketStatus {
+  new
+  accepted
+  in_progress
+  done
+  archived
+}
+
+enum MenuCategory {
+  breakfast
+  lunch
+  dinner
+  minibar
+}
+
+enum MenuSubcategory {
+  appetizers
+  first
+  hot
+  sides
+  desserts
+  drinks
+  main
+}
+
+enum AssignedRole {
+  cook
+  cleaning
+  driver
+  admin
+  kupe
+}
+
+model House {
+  id          String      @id @default(cuid())
+  number      Int         @unique
+  status      HouseStatus @default(vacant)
+  deviceToken String?     @unique @map("device_token")
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+
+  sessions GuestSession[]
+  tickets  Ticket[]
+  messages ChatMessage[]
+
+  @@map("houses")
+}
+
+model GuestSession {
+  id                String    @id @default(cuid())
+  houseId           String    @map("house_id")
+  guestCount        Int?      @map("guest_count")
+  lang              String    @default("ru")
+  checkInAt         DateTime? @map("check_in_at")
+  checkOutAt        DateTime? @map("check_out_at")
+  isActive          Boolean   @default(true) @map("is_active")
+  checkoutRequested Boolean   @default(false) @map("checkout_requested")
+  createdAt         DateTime  @default(now()) @map("created_at")
+
+  house    House         @relation(fields: [houseId], references: [id])
+  tickets  Ticket[]
+  messages ChatMessage[]
+
+  @@index([houseId, isActive])
+  @@map("guest_sessions")
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  permissions String[]
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  users User[]
+
+  @@map("roles")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  login        String   @unique
+  passwordHash String   @map("password_hash")
+  name         String
+  roleId       String   @map("role_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  role     Role          @relation(fields: [roleId], references: [id])
+  sessions AuthSession[]
+
+  @@map("users")
+}
+
+model AuthSession {
+  id               String    @id @default(cuid())
+  userId           String    @map("user_id")
+  refreshTokenHash String    @map("refresh_token_hash")
+  tokenSeq         Int       @default(1) @map("token_seq")
+  tokenIssuedAt    DateTime  @default(now()) @map("token_issued_at")
+  expiresAt        DateTime  @map("expires_at")
+  lastUsedAt       DateTime  @default(now()) @map("last_used_at")
+  userAgent        String?   @map("user_agent")
+  createdAt        DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("auth_sessions")
+}
+
+model Ticket {
+  id          String        @id @default(cuid())
+  houseId     String        @map("house_id")
+  sessionId   String?       @map("session_id")
+  type        TicketType
+  status      TicketStatus  @default(new)
+  sentAt      DateTime      @default(now()) @map("sent_at")
+  desiredAt   DateTime?     @map("desired_at")
+  description String?
+  geo         String?
+  assignedTo  AssignedRole? @map("assigned_to")
+  location    String?
+  guestCount  Int?          @map("guest_count")
+  items       Json?
+  priceFix    Int?          @map("price_fix")
+  km          Float?
+  slotTime    String?       @map("slot_time")
+  serviceName String?       @map("service_name")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  house   House         @relation(fields: [houseId], references: [id])
+  session GuestSession? @relation(fields: [sessionId], references: [id])
+
+  @@index([houseId])
+  @@index([status])
+  @@index([assignedTo])
+  @@map("tickets")
+}
+
+model MenuItem {
+  id          String           @id @default(cuid())
+  name        String
+  description String?
+  category    MenuCategory
+  subcat      MenuSubcategory? @map("subcategory")
+  price       Int
+  hidden      Boolean          @default(false)
+  showPrice   Boolean          @default(true) @map("show_price")
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+
+  @@map("menu_items")
+}
+
+model Service {
+  id         String       @id @default(cuid())
+  name       String
+  price      String?
+  icon       String?
+  active     Boolean      @default(true)
+  assignedTo AssignedRole @map("assigned_to")
+  fields     Json
+  items      Json?
+  jsonSchema Json?        @map("json_schema")
+  createdAt  DateTime     @default(now()) @map("created_at")
+  updatedAt  DateTime     @updatedAt @map("updated_at")
+
+  @@map("services")
+}
+
+model TransferDestination {
+  id        String   @id @default(cuid())
+  name      String
+  km        Float
+  price     Int
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("transfer_destinations")
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  houseId   String   @map("house_id")
+  sessionId String?  @map("session_id")
+  sender    String
+  text      String
+  timestamp DateTime @default(now())
+  read      Boolean  @default(false)
+
+  house   House         @relation(fields: [houseId], references: [id])
+  session GuestSession? @relation(fields: [sessionId], references: [id])
+
+  @@index([houseId])
+  @@map("chat_messages")
+}
+
+model Setting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+
+  @@map("settings")
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("push_subscriptions")
+}
